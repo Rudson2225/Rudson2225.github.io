@@ -73,3 +73,13 @@ Depois acesse `http://localhost:8000`.
 - `aria-label` em controles de ícones e navegação
 - Sem bibliotecas pesadas, sem imagens grandes, sem requisições externas
 - Respeita `prefers-reduced-motion`
+
+## Projetos e presença profissional
+
+- [Portfólio online](https://rudson2225.github.io/)
+- [Perfil no GitHub](https://github.com/Rudson2225)
+- [DevHub API — projeto backend em C# e .NET](https://github.com/Rudson2225/devhub-api)
+- [RDVEX — site institucional](https://github.com/Rudson2225/rdvex-site)
+- [LinkedIn — trajetória profissional](https://www.linkedin.com/in/rudson-paulo-22ba00381/)
+
+Este repositório documenta o site pessoal. Para instruções de execução e arquitetura dos demais projetos, consulte seus respectivos READMEs.
