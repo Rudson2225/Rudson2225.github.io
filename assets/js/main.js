@@ -6,21 +6,75 @@
 (function () {
   "use strict";
 
+  /* ---------- Progressive enhancement ---------- */
+  document.documentElement.classList.add("js");
+
+  /* ---------- Ano do copyright ---------- */
+  var yearElement = document.getElementById("year");
+  if (yearElement) {
+    yearElement.textContent = String(new Date().getFullYear());
+  }
+
   /* ---------- Menu mobile ---------- */
   var navToggle = document.getElementById("navToggle");
   var navMenu = document.getElementById("navMenu");
 
-  function closeMenu() {
-    if (!navMenu.classList.contains("open")) return;
+  function menuItems() {
+    return Array.prototype.slice.call(
+      navMenu.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    );
+  }
+
+  function closeMenu(restoreFocus) {
+    if (!navMenu || !navToggle || !navMenu.classList.contains("open")) return;
     navMenu.classList.remove("open");
     navToggle.setAttribute("aria-expanded", "false");
     navToggle.setAttribute("aria-label", "Abrir menu");
+    if (restoreFocus) {
+      navToggle.focus({ preventScroll: true });
+    }
   }
 
   function toggleMenu() {
     var isOpen = navMenu.classList.toggle("open");
     navToggle.setAttribute("aria-expanded", String(isOpen));
     navToggle.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+    if (isOpen) {
+      var items = menuItems();
+      if (items.length > 0) {
+        items[0].focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function onMenuKeydown(event) {
+    if (!navMenu || !navMenu.classList.contains("open")) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeMenu(navMenu.contains(document.activeElement));
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    var items = menuItems();
+    if (items.length === 0) return;
+
+    var first = items[0];
+    var last = items[items.length - 1];
+    var active = document.activeElement;
+
+    if (!navMenu.contains(active)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus({ preventScroll: true });
+    } else if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus({ preventScroll: true });
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus({ preventScroll: true });
+    }
   }
 
   if (navToggle && navMenu) {
@@ -28,15 +82,15 @@
 
     navMenu.addEventListener("click", function (event) {
       var link = event.target.closest("[data-nav-link]");
-      if (link) closeMenu();
+      if (link) closeMenu(false);
     });
 
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeMenu();
-    });
+    document.addEventListener("keydown", onMenuKeydown);
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 720) closeMenu();
+      if (window.innerWidth > 720) {
+        closeMenu(navMenu.contains(document.activeElement));
+      }
     });
   }
 
@@ -45,15 +99,30 @@
 
   function onScroll() {
     navbar.classList.toggle("scrolled", window.scrollY > 8);
+    if (navMenu && navMenu.classList.contains("open")) {
+      closeMenu(navMenu.contains(document.activeElement));
+    }
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
   /* ---------- Navegação suave ---------- */
-  var prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  var reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var prefersReducedMotion = reducedMotionQuery.matches;
+
+  function onReducedMotionChange(event) {
+    prefersReducedMotion = event.matches;
+    if (prefersReducedMotion) {
+      animatedElements.forEach(function (el) {
+        el.classList.add("visible");
+      });
+      if (revealObserver) {
+        revealObserver.disconnect();
+        revealObserver = null;
+      }
+    }
+  }
 
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
     anchor.addEventListener("click", function (event) {
@@ -107,10 +176,13 @@
         }
 
         navLinks.forEach(function (link) {
-          link.classList.toggle(
-            "active",
-            link.getAttribute("href") === "#" + activeId
-          );
+          var isActive = link.getAttribute("href") === "#" + activeId;
+          link.classList.toggle("active", isActive);
+          if (isActive) {
+            link.setAttribute("aria-current", "true");
+          } else {
+            link.removeAttribute("aria-current");
+          }
         });
       },
       { rootMargin: "-40% 0px -55% 0px", threshold: 0 }

@@ -1,8 +1,10 @@
 # 『𝕽𝕯』ᴰᵉᵛ — Rudson · Portfólio
 
+[![GitHub Pages](https://img.shields.io/github/deployments/Rudson2225/Rudson2225.github.io/github-pages?label=GitHub%20Pages&logo=github)](https://github.com/Rudson2225/Rudson2225.github.io/deployments)
+
 Portfólio pessoal de **Rudson**, desenvolvedor em formação com foco em backend, APIs, sistemas e projetos práticos.
 
-Site estático publicado via GitHub Pages em [rudson2225.github.io](https://rudson2225.github.io/).
+**Site publicado:** [https://rudson2225.github.io/](https://rudson2225.github.io/) — disponível via GitHub Pages.
 
 ## Sobre o projeto
 
@@ -32,7 +34,7 @@ Marca visual: **『𝕽𝕯』ᴰᵉᵛ** — aplicada na navbar, hero, footer e
 ## Estrutura
 
 ```
-01.Portfolio/
+00.Portfolio/
 ├── index.html
 ├── assets/
 │   ├── css/
@@ -42,6 +44,9 @@ Marca visual: **『𝕽𝕯』ᴰᵉᵛ** — aplicada na navbar, hero, footer e
 │   └── img/
 │       └── favicon.svg
 ├── README.md
+├── LICENSE
+├── robots.txt
+├── sitemap.xml
 └── .gitignore
 ```
 
@@ -65,6 +70,49 @@ Depois acesse `http://localhost:8000`.
 2. No GitHub, vá em **Settings → Pages**.
 3. Em **Source**, selecione a branch `main` e a pasta `/ (root)`.
 4. Salve. O site estará disponível em `https://rudson2225.github.io/`.
+
+## Como personalizar
+
+Todas as alterações são feitas diretamente nos arquivos do projeto — não há etapa de build.
+
+### Nome e textos
+
+Edite `index.html`:
+
+- `<title>`, `meta name="description"`, `meta name="author"` e as tags `og:` no `<head>` (título, descrição e `og:site_name`);
+- textos do hero, da seção **Sobre** e do rodapé (`footer__copy`, atualmente `© Rudson`);
+- marca visual `『𝕽𝕯』ᴰᵉᵛ` na navbar, no hero, no rodapé e em `assets/img/favicon.svg`.
+
+### Links
+
+Em `index.html`, substitua as URLs `https://github.com/Rudson2225` (hero, contato e rodapé), o link do projeto `https://github.com/Rudson2225/devhub-api` e o `og:url` (`https://rudson2225.github.io/`). Se o endereço do site mudar, atualize também a `Sitemap:` em `robots.txt`, a `<loc>` em `sitemap.xml` e os badges deste README.
+
+### Projetos
+
+A seção **Projetos** é formada por blocos `<article class="project-card">` em `index.html`. Para trocar um projeto, edite o título, a descrição, os `tech-badge`, o texto de CI e o link `Ver no GitHub` dentro do bloco correspondente. Para adicionar outro, duplique um bloco e ajuste os conteúdos; as classes de layout já existem em `assets/css/style.css`.
+
+### Cores e aparência
+
+As variáveis estão no bloco `:root` de `assets/css/style.css`. Altere os valores para trocar o tema sem mexer no restante do CSS:
+
+| Variável | Uso |
+| --- | --- |
+| `--bg-primary`, `--bg-secondary` | fundo geral e seções |
+| `--surface`, `--surface-hover` | cards e estados de hover |
+| `--border` | bordas |
+| `--text-primary`, `--text-secondary` | textos principal e secundário |
+| `--accent`, `--accent-soft` | cor de destaque e fundo suave |
+| `--success`, `--warning` | estados de sucesso e aviso |
+| `--font-display`, `--font-body`, `--font-mono` | tipografias |
+| `--container`, `--section-y`, `--header-h` | largura e espaçamento do layout |
+| `--radius`, `--radius-sm` | arredondamento |
+| `--ease`, `--duration` | animações |
+
+Se mudar `--bg-primary`, atualize também o `theme-color` em `index.html` para manter a barra do navegador coerente. Respeite o contraste entre texto e fundo.
+
+## Licença
+
+Distribuído sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) para o texto completo. Copyright © 2026 Rudson.
 
 ## Acessibilidade e performance
 

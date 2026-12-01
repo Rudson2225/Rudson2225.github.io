@@ -8,12 +8,41 @@
   <meta name="author" content="Rudson">
   <meta name="theme-color" content="#0a0c10">
 
+  <link rel="canonical" href="https://rudson2225.github.io/">
+
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="『𝕽𝕯』ᴰᵉᵛ — Rudson | Desenvolvedor em formação">
   <meta property="og:description" content="Desenvolvedor em formação com foco em backend, APIs, sistemas e projetos práticos.">
   <meta property="og:url" content="https://rudson2225.github.io/">
   <meta property="og:site_name" content="『𝕽𝕯』ᴰᵉᵛ — Rudson">
+  <meta property="og:image" content="https://rudson2225.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="『𝕽𝕯』ᴰᵉᵛ — Rudson | Portfólio · Desenvolvedor">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="『𝕽𝕯』ᴰᵉᵛ — Rudson | Desenvolvedor em formação">
+  <meta name="twitter:description" content="Desenvolvedor em formação com foco em backend, APIs, sistemas e projetos práticos.">
+  <meta name="twitter:image" content="https://rudson2225.github.io/assets/img/og-image.png">
+
+  <!-- Skip link: visível apenas quando recebe foco -->
+  <style>
+    .skip-link { position: absolute; top: -100px; left: 12px; z-index: 9999; padding: 10px 16px; border-radius: 6px; background: var(--accent); color: #0a0c10; font-weight: 600; }
+    .skip-link:focus { top: 12px; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rudson",
+    "url": "https://rudson2225.github.io/",
+    "sameAs": ["https://github.com/Rudson2225"]
+  }
+  </script>
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
@@ -21,6 +50,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <a href="#main" class="skip-link">Pular para o conteúdo</a>
 
   <!-- ===== NAVBAR ===== -->
   <header class="navbar" id="navbar">
@@ -45,7 +75,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
 
     <!-- ===== HERO ===== -->
     <section class="hero section" id="hero" aria-labelledby="hero-title">
@@ -136,8 +166,14 @@
               APIs, bancos de dados, Linux, automação, IA e hardware.
             </p>
             <p>
-              Acredito que a melhor forma de aprendendo é construindo — por isso cada projeto
+              Acredito que a melhor forma de aprender é construindo — por isso cada projeto
               aqui é uma oportunidade de aplicar conceitos reais de engenharia de software.
+            </p>
+            <p>
+              Minha formação inclui estudos realizados na <strong>Microlins</strong> e na
+              <strong>Fundação Bradesco</strong>. Meu objetivo profissional é conseguir uma
+              oportunidade como <strong>Jovem Aprendiz</strong> na área de tecnologia, aplicando
+              meus conhecimentos em projetos reais e desenvolvendo minha experiência profissional.
             </p>
           </div>
           <aside class="about__panel" data-animate>
@@ -163,7 +199,7 @@
           <p class="section__subtitle">Tecnologias estudadas e utilizadas em projetos.</p>
         </header>
 
-        <div class="tech-grid">
+        <div class="tech-grid" data-stagger>
           <article class="tech-card" data-animate>
             <div class="tech-card__header">
               <h3 class="tech-card__title">Backend</h3>
@@ -227,7 +263,7 @@
           <h2 class="section__title" id="projetos-title">Projetos</h2>
         </header>
 
-        <div class="projects-grid">
+        <div class="projects-grid" data-stagger>
 
           <!-- Projeto destaque -->
           <article class="project-card project-card--featured" data-animate>
@@ -240,8 +276,9 @@
             </div>
 
             <p class="project-card__description">
-              API REST de gerenciamento de projetos construída com ASP.NET Core e .NET,
-              utilizando PostgreSQL e Entity Framework Core.
+              API REST de gerenciamento de projetos construída com ASP.NET Core e .NET 10,
+              utilizando PostgreSQL e Entity Framework Core, com documentação interativa via
+              Swagger e rate limiting para controle de requisições.
             </p>
 
             <div class="project-card__body">
@@ -253,9 +290,10 @@
                   <li>Equipes</li>
                   <li>Tarefas com Kanban</li>
                   <li>Comentários e tags</li>
-                  <li>Documentação</li>
+                  <li>Documentação interativa com Swagger</li>
                   <li>Atividades e notificações</li>
-                  <li>Testes unitários e de integração</li>
+                  <li>Rate limiting</li>
+                  <li>52 testes unitários e 105 testes de integração</li>
                 </ul>
               </div>
 
@@ -275,17 +313,17 @@
               </div>
             </div>
 
-            <div class="project-card__tech" aria-label="Tecnologias utilizadas">
-              <span class="tech-badge">C#</span>
-              <span class="tech-badge">.NET</span>
-              <span class="tech-badge">ASP.NET Core</span>
-              <span class="tech-badge">Entity Framework Core</span>
-              <span class="tech-badge">PostgreSQL</span>
-              <span class="tech-badge">REST API</span>
-              <span class="tech-badge">JWT</span>
-              <span class="tech-badge">Clean Architecture</span>
-              <span class="tech-badge">xUnit</span>
-            </div>
+            <ul class="project-card__tech" role="list" aria-label="Tecnologias utilizadas">
+              <li class="tech-badge">C#</li>
+              <li class="tech-badge">.NET</li>
+              <li class="tech-badge">ASP.NET Core</li>
+              <li class="tech-badge">Entity Framework Core</li>
+              <li class="tech-badge">PostgreSQL</li>
+              <li class="tech-badge">REST API</li>
+              <li class="tech-badge">JWT</li>
+              <li class="tech-badge">Clean Architecture</li>
+              <li class="tech-badge">xUnit</li>
+            </ul>
 
             <div class="project-card__footer">
               <span class="project-card__ci">
@@ -321,13 +359,13 @@
               para facilitar a instalação, atualização e execução de modpacks.
             </p>
 
-            <div class="project-card__tech" aria-label="Tecnologias relacionadas">
-              <span class="tech-badge">C#</span>
-              <span class="tech-badge">.NET</span>
-              <span class="tech-badge">Minecraft</span>
-              <span class="tech-badge">Modpacks</span>
-              <span class="tech-badge">Launcher multiplataforma</span>
-            </div>
+            <ul class="project-card__tech" role="list" aria-label="Tecnologias relacionadas">
+              <li class="tech-badge">C#</li>
+              <li class="tech-badge">.NET</li>
+              <li class="tech-badge">Minecraft</li>
+              <li class="tech-badge">Modpacks</li>
+              <li class="tech-badge">Launcher multiplataforma</li>
+            </ul>
           </article>
 
           <!-- Projeto 3 -->
@@ -345,14 +383,14 @@
               utilizando Raspberry Pi, ESP32 e Arduino.
             </p>
 
-            <div class="project-card__tech" aria-label="Tecnologias relacionadas">
-              <span class="tech-badge">Python</span>
-              <span class="tech-badge">Raspberry Pi</span>
-              <span class="tech-badge">ESP32</span>
-              <span class="tech-badge">Arduino</span>
-              <span class="tech-badge">IA local</span>
-              <span class="tech-badge">Automação</span>
-            </div>
+            <ul class="project-card__tech" role="list" aria-label="Tecnologias relacionadas">
+              <li class="tech-badge">Python</li>
+              <li class="tech-badge">Raspberry Pi</li>
+              <li class="tech-badge">ESP32</li>
+              <li class="tech-badge">Arduino</li>
+              <li class="tech-badge">IA local</li>
+              <li class="tech-badge">Automação</li>
+            </ul>
           </article>
 
         </div>
@@ -463,7 +501,7 @@
       <div class="footer__brand">
         <span class="footer__logo">『𝕽𝕯』ᴰᵉᵛ</span>
         <span class="footer__sep" aria-hidden="true">·</span>
-        <span class="footer__copy">© Rudson</span>
+        <span class="footer__copy">© <span id="year">2026</span> Rudson</span>
       </div>
       <p class="footer__text">Desenvolvido com HTML, CSS e JavaScript.</p>
       <a href="https://github.com/Rudson2225" target="_blank" rel="noopener noreferrer" class="footer__link" aria-label="GitHub de Rudson">

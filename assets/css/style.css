@@ -17,8 +17,8 @@
   --success: #56d364;
   --warning: #d29922;
 
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", monospace;
 
   --container: 1100px;
@@ -125,17 +125,42 @@ h1, h2, h3, h4 {
   border-radius: 4px;
 }
 
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 /* ---------- 6. Navbar ---------- */
 .navbar {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
   height: var(--header-h);
-  background: rgba(10, 12, 16, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--bg-primary);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .navbar {
+    background: rgba(10, 12, 16, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
 }
 
 .navbar.scrolled {
@@ -1042,16 +1067,17 @@ h1, h2, h3, h4 {
 }
 
 /* ---------- 16. Animações ---------- */
-[data-animate] {
+.js [data-animate] {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
   will-change: opacity, transform;
 }
 
-[data-animate].visible {
+.js [data-animate].visible {
   opacity: 1;
   transform: translateY(0);
+  will-change: auto;
 }
 
 /* Stagger children */
@@ -1155,14 +1181,20 @@ h1, h2, h3, h4 {
     align-items: stretch;
     gap: 4px;
     padding: 16px 24px 22px;
-    background: rgba(10, 12, 16, 0.97);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: var(--bg-primary);
     border-bottom: 1px solid var(--border);
     transform: translateY(-12px);
     opacity: 0;
     visibility: hidden;
     transition: transform 0.35s var(--ease), opacity 0.3s ease, visibility 0.3s;
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .nav__menu {
+      background: rgba(10, 12, 16, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
   }
 
   .nav__menu.open {
